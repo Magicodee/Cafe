@@ -424,7 +424,13 @@ $("bar").onclick=e=>{if(e.target.classList.contains("chip")){cat=e.target.textCo
 $("q").oninput=e=>{q=e.target.value.trim().toLowerCase();grid()};grid();
 $("v-drinks").querySelector(".lead").textContent="Hot, iced, matcha and refreshments. Tap a drink for details, or add it straight to your cart.";
 $("rows").innerHTML=D.filter(x=>x.bs).map(tile).join("");["onclick","onkeydown","onpointermove","onpointerout"].forEach(k=>$("rows")[k]=$("grid")[k]);
-$("gg").innerHTML=["latte","brew","matcha","lemonade","togo"].map(k=>`<div style="background:${{latte:"#f7efe3",brew:"#f6e4e1",matcha:"#eaf1d9",lemonade:"#fbe6e2",togo:"#efe5e7"}[k]}"><img src="${IMG[k]}" alt=""></div>`).join("");
+$("gg").innerHTML=[
+ ["https://res.cloudinary.com/df5qqg0v0/image/upload/v1796504718/Tastes_as_good_as_it_looks_️_f0iwqn.jpg","#f7efe3"],
+ ["https://res.cloudinary.com/df5qqg0v0/image/upload/v1796504718/Unknown_4_pfmhim.jpg","#f6e4e1"],
+ ["https://res.cloudinary.com/.../صورة3.png","#eaf1d9"],
+ ["https://res.cloudinary.com/.../صورة4.png","#fbe6e2"],
+ ["https://res.cloudinary.com/.../صورة5.png","#efe5e7"]
+].map(([u,c])=>`<div style="background:${c}"><img src="${u}" alt=""></div>`).join("");
 $("bg").onclick=()=>{const o=document.body.classList.toggle("mn");$("bg").setAttribute("aria-expanded",o)};$("mnav").innerHTML=document.querySelector(".links").innerHTML;$("mnav").onclick=()=>{document.body.classList.remove("mn")};
 /* product page */
 renderDetail=function(x){
