@@ -389,7 +389,7 @@ const API_URL="https://relax-api.ma9834673.workers.dev";
 const CFG=window.RELAX_MENU||{},DF=CFG.cafe?CFG.cafe.deliveryFee:25;
 const SZ={n:["Regular","Large"],p:CFG.sizes||[0,15]},EX=CFG.extras||[["Extra shot",15],["Oat milk",10],["Vanilla",10],["Caramel",10],["Honey",5],["Extra fruit",10]];
 const szn=x=>x.cat==="Hot Coffee"?["12 oz","16 oz"]:SZ.n;
-let cart=[],promo=0,let pay="card";,mode="pickup",done=null;try{cart=JSON.parse(localStorage.getItem("sj")||"[]")}catch(e){}
+let cart=[],promo=0,pay="card",mode="pickup",done=null;try{cart=JSON.parse(localStorage.getItem("sj")||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem("sj",JSON.stringify(cart))}catch(e){}};
 const unit=l=>byId[l.id].p+SZ.p[l.s]+l.x.reduce((a,i)=>a+EX[i][1],0);
 const sub=()=>cart.reduce((a,l)=>a+unit(l)*l.q,0);
