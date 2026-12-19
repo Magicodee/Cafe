@@ -418,7 +418,7 @@ $("go").onclick=async()=>{
       body:JSON.stringify({name:n,phone:p,mode,promo:promo>0?(CFG.promo?CFG.promo.code:"SAJJAD10"):"",cart:cart.map(l=>({id:l.id,s:l.s,x:l.x,q:l.q}))})});
     if(!r.ok)throw 0;const j=await r.json();
     done={n,m:mode,t:j.total,id:j.id};cart=[];promo=0;save();paint();
-  }catch(e){b.disabled=false;b.textContent=lbl;toast("Could not send your order. Please try again.")}
+  }catch(e){b.disabled=false;b.textContent=lbl;toast("Could not send your order ("+(e.message||"no connection")+")")
 };
 
 }
