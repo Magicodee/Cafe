@@ -389,7 +389,7 @@ const API_URL="https://relax-api.ma9834673.workers.dev";
 const CFG=window.RELAX_MENU||{},DF=CFG.cafe?CFG.cafe.deliveryFee:25;
 const SZ={n:["Regular","Large"],p:CFG.sizes||[0,15]},EX=CFG.extras||[["Extra shot",15],["Oat milk",10],["Vanilla",10],["Caramel",10],["Honey",5],["Extra fruit",10]];
 const szn=x=>x.cat==="Hot Coffee"?["12 oz","16 oz"]:SZ.n;
-let cart=[],promo=0,mode="pickup",done=null;try{cart=JSON.parse(localStorage.getItem("sj")||"[]")}catch(e){}
+let cart=[],promo=0,let pay="card";,mode="pickup",done=null;try{cart=JSON.parse(localStorage.getItem("sj")||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem("sj",JSON.stringify(cart))}catch(e){}};
 const unit=l=>byId[l.id].p+SZ.p[l.s]+l.x.reduce((a,i)=>a+EX[i][1],0);
 const sub=()=>cart.reduce((a,l)=>a+unit(l)*l.q,0);
@@ -401,22 +401,24 @@ const open=v=>document.body.classList.toggle("cart",v);
 $("cartBtn").onclick=()=>open(true);$("scrim").onclick=()=>open(false);addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});
 function paint(){
   $("cn").textContent=cart.reduce((a,l)=>a+l.q,0);const d=$("drawer");
-  if(done){d.innerHTML=`<div class="dh"><h2>Order placed</h2><button id="cx" aria-label="Close">×</button></div><div class="done"><h3>Thank you, ${done.n}.</h3><p>Order #${done.id} is with the bar. ${done.m==="pickup"?"Pick it up in about 10 minutes.":"It will reach you in about 35 minutes."}</p><p><b>${done.t} EGP</b>, paid on ${done.m==="pickup"?"pickup":"delivery"}.</p><button class="btn" id="ok">Back to the menu</button></div>`;$("cx").onclick=$("ok").onclick=()=>{done=null;open(false);paint();location.hash="drinks"};return}
+  if(done){d.innerHTML=`<div class="dh"><h2>Order placed</h2><button id="cx" aria-label="Close">×</button></div><div class="done"><h3>Thank you, ${done.n}.</h3><p>Order #${done.id} is with the bar. ${done.m==="pickup"?"Pick it up in about 10 minutes.":"It will reach you in about 35 minutes."}</p><p><b>${done.t} EGP</b>, ${done.c?"paid by card":"paid on "+(done.m==="pickup"?"pickup":"delivery")}.</p><button class="btn" id="ok">Back to the menu</button></div>`;$("cx").onclick=$("ok").onclick=()=>{done=null;open(false);paint();location.hash="drinks"};return}
   const s=sub(),dis=Math.round(s*promo),fee=cart.length&&mode==="delivery"?DF:0,tot=s-dis+fee;
-  d.innerHTML=`<div class="dh"><h2>Your cart</h2><button id="cx" aria-label="Close">×</button></div><div class="db">${cart.length?cart.map((l,i)=>{const x=byId[l.id],n=szn(x)[l.s];return`<div class="li"><div class="th" style="background:${x.bg}"><img src="${IMG[x.img]}" alt=""></div><div><h4>${x.n}</h4><small>${n}${l.x.map(j=>", "+EX[j][0]).join("")}</small><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Less">−</button><b>${l.q}</b><button data-i="${i}" data-d="1" aria-label="More">+</button></div></div><b>${unit(l)*l.q} EGP</b></div>`}).join(""):'<p style="padding:30px 0;opacity:.7">Your cart is empty. Pick a drink from the menu.</p>'}</div>${cart.length?`<div class="df"><div class="opt"><label><input type="radio" name="m" value="pickup" ${mode==="pickup"?"checked":""}><span>Pickup</span></label><label><input type="radio" name="m" value="delivery" ${mode==="delivery"?"checked":""}><span>Delivery +${DF}</span></label></div><div class="pr"><input type="text" id="pc" placeholder="Promo code" aria-label="Promo code"><button class="btn ghost" id="pa">Apply</button></div><div class="r" style="margin-top:12px"><span>Subtotal</span><span>${s} EGP</span></div>${dis?`<div class="r"><span>Promo</span><span>−${dis} EGP</span></div>`:""}${fee?`<div class="r"><span>Delivery</span><span>${fee} EGP</span></div>`:""}<div class="r t"><span>Total</span><span>${tot} EGP</span></div><div class="nf"><input type="text" id="nm" placeholder="Your name" aria-label="Name"><input type="tel" id="ph" placeholder="Phone" aria-label="Phone"></div><button class="btn full" id="go">Place order</button></div>`:""}`;
+  d.innerHTML=`<div class="dh"><h2>Your cart</h2><button id="cx" aria-label="Close">×</button></div><div class="db">${cart.length?cart.map((l,i)=>{const x=byId[l.id],n=szn(x)[l.s];return`<div class="li"><div class="th" style="background:${x.bg}"><img src="${IMG[x.img]}" alt=""></div><div><h4>${x.n}</h4><small>${n}${l.x.map(j=>", "+EX[j][0]).join("")}</small><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Less">−</button><b>${l.q}</b><button data-i="${i}" data-d="1" aria-label="More">+</button></div></div><b>${unit(l)*l.q} EGP</b></div>`}).join(""):'<p style="padding:30px 0;opacity:.7">Your cart is empty. Pick a drink from the menu.</p>'}</div>${cart.length?`<div class="df"><div class="opt"><label><input type="radio" name="m" value="pickup" ${mode==="pickup"?"checked":""}><span>Pickup</span></label><label><input type="radio" name="m" value="delivery" ${mode==="delivery"?"checked":""}><span>Delivery +${DF}</span></label></div><div class="opt"><label><input type="radio" name="pm" value="card" ${pay==="card"?"checked":""}><span>Pay by card</span></label><label><input type="radio" name="pm" value="cash" ${pay==="cash"?"checked":""}><span>Cash on ${mode}</span></label></div><div class="pr"><input type="text" id="pc" placeholder="Promo code" aria-label="Promo code"><button class="btn ghost" id="pa">Apply</button></div><div class="r" style="margin-top:12px"><span>Subtotal</span><span>${s} EGP</span></div>${dis?`<div class="r"><span>Promo</span><span>−${dis} EGP</span></div>`:""}${fee?`<div class="r"><span>Delivery</span><span>${fee} EGP</span></div>`:""}<div class="r t"><span>Total</span><span>${tot} EGP</span></div><div class="nf"><input type="text" id="nm" placeholder="Your name" aria-label="Name"><input type="tel" id="ph" placeholder="Phone" aria-label="Phone"></div><button class="btn full" id="go">${pay==="card"?"Pay "+tot+" EGP by card":"Place order"}</button></div>`:""}`;
   $("cx").onclick=()=>open(false);
   d.querySelectorAll(".qty button").forEach(b=>b.onclick=()=>{const l=cart[+b.dataset.i];l.q+=+b.dataset.d;if(l.q<1)cart.splice(+b.dataset.i,1);save();paint()});
   if(!cart.length)return;
   d.querySelectorAll("[name=m]").forEach(r=>r.onchange=()=>{mode=r.value;paint()});
+  d.querySelectorAll("[name=pm]").forEach(r=>r.onchange=()=>{pay=r.value;paint()});
   $("pa").onclick=()=>{if($("pc").value.trim().toUpperCase()===(CFG.promo?CFG.promo.code:"SAJJAD10")&&$("pc").value.trim()){promo=(CFG.promo?CFG.promo.pct:10)/100;toast("Promo applied");paint()}else toast("Promo code not found")};
 $("go").onclick=async()=>{
   const n=$("nm").value.trim(),p=$("ph").value.trim();
   if(!n||p.replace(/\D/g,"").length<8){toast("Add your name and a valid phone");return}
   const b=$("go"),lbl=b.textContent;b.disabled=true;b.textContent="Sending order...";
   try{
-    const r=await fetch(API_URL+"/order",{method:"POST",headers:{"content-type":"application/json"},
+    const r=await fetch(API_URL+(pay==="card"?"/pay":"/order"),{method:"POST",headers:{"content-type":"application/json"},
       body:JSON.stringify({name:n,phone:p,mode,promo:promo>0?(CFG.promo?CFG.promo.code:"SAJJAD10"):"",cart:cart.map(l=>({id:l.id,s:l.s,x:l.x,q:l.q}))})});
 if(!r.ok)throw new Error(r.status);const j=await r.json();
+    if(pay==="card"){if(!j.url)throw new Error("pay");localStorage.setItem("sjp",JSON.stringify({n,m:mode,t:j.total,id:j.id}));location.href=j.url;return}
     done={n,m:mode,t:j.total,id:j.id};cart=[];promo=0;save();paint();
   }catch(e){b.disabled=false;b.textContent=lbl;toast("Could not send your order ("+(e.message||"no connection")+")")}
 };
@@ -464,5 +466,11 @@ view=null;route();
 /* open now */
 (function(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Cairo",weekday:"short",hour:"numeric",hour12:false}).formatToParts(new Date()),g=k=>p.find(x=>x.type===k).value,d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),h=+g("hour")%24,r=w=>w>4?[10,26]:[8,25];
   const on=h>=r(d)[0]||h<r((d+6)%7)[1]-24;$("open").textContent=on?"Open now":"Closed now"})();
+  (function(){const q=new URLSearchParams(location.search);if(!q.has("success"))return;
+  history.replaceState(null,"",location.pathname+location.hash);
+  let o=null;try{o=JSON.parse(localStorage.getItem("sjp")||"null")}catch(e){}
+  if(q.get("success")==="true"&&o){done={...o,c:1};cart=[];promo=0;save();localStorage.removeItem("sjp");paint();open(true)}
+  else toast("Payment was not completed. Your cart is saved.");
+})();
 </script></body>
 </html>
