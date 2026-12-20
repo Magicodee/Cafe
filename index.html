@@ -419,7 +419,7 @@ $("go").onclick=async()=>{
   const n=$("nm").value.trim(),p=$("ph").value.trim();
   if(!n||p.replace(/\D/g,"").length<8){toast("Add your name and a valid phone");return}
     const a=mode==="delivery"?($("ad")?$("ad").value.trim():""):"";
-  if(mode==="delivery"&&a.length<8){toast("Add your delivery address");return}
+if(mode==="delivery"&&!a){toast("Add your delivery address");return}
   info.n=n;info.p=p;if(a)info.a=a;saveInfo();
   const b=$("go"),lbl=b.textContent;b.disabled=true;b.textContent="Sending order...";
   try{
